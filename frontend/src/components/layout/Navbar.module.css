@@ -1,0 +1,236 @@
+/* ========================================================
+   ROYAL EDITORIAL NAVBAR — Refined, Non-Fixed, Luxurious
+   ======================================================== */
+
+.header {
+  position: relative;
+  width: 100%;
+  height: var(--navbar-height);
+  background-color: var(--bg-primary);
+  border-bottom: 0;
+  z-index: 50;
+}
+
+.navContainer {
+  max-width: 1680px;
+  margin: 0 auto;
+  padding: 0.65rem var(--container-padding);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+
+/* 1. Name & Brand — As per reference image */
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  text-decoration: none;
+}
+
+.brandName {
+  font-family: var(--font-royal);
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  line-height: 1;
+  transition: color var(--transition-fast);
+}
+
+.brandDot {
+  color: var(--red-accent);
+}
+
+.brandRole {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.brand:hover .brandName {
+  color: var(--text-primary);
+}
+
+/* 2. Navigation Links — Unique Royal Micro-Interaction Hover */
+.navLinks {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.75rem, 3.5vw, 4.25rem);
+}
+
+.navLink {
+  position: relative;
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 0.45rem 0;
+  text-decoration: none;
+  font-family: var(--font-condensed);
+  font-size: 0.92rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  transition: color var(--transition-normal), letter-spacing var(--transition-normal);
+}
+
+.jewelPip {
+  display: none;
+}
+
+/* Ambient royal glow behind the link on hover */
+.linkGlow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(117, 13, 17, 0.45) 0%, transparent 72%);
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity var(--transition-normal), transform var(--transition-normal);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.linkLabel {
+  position: relative;
+  z-index: 1;
+  transition: text-shadow var(--transition-normal);
+}
+
+/* Unique Hover States */
+.navLink:hover {
+  color: var(--text-primary);
+  letter-spacing: 0.11em;
+}
+
+.navLink:hover .linkGlow {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.navLink:hover .linkLabel {
+  text-shadow: 0 0 12px rgba(242, 240, 239, 0.2);
+}
+
+/* 3. Action CTA Button — Simple, Crisp & Elegant */
+.ctaButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.9rem;
+  background-color: rgba(2, 1, 1, 0.42);
+  border: 1px solid var(--border-color);
+  box-shadow: none;
+  color: var(--text-secondary);
+  font-family: var(--font-condensed);
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.ctaIcon {
+  color: var(--crimson-primary);
+  transition: color var(--transition-fast);
+}
+
+.ctaButton:hover {
+  border-color: var(--crimson-primary);
+  background-color: rgba(80, 24, 26, 0.22);
+  color: var(--text-primary);
+}
+
+.ctaButton:hover .ctaIcon {
+  color: var(--red-accent);
+}
+
+/* 4. Mobile Toggle & Drawer */
+.mobileToggle {
+  display: none;
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  padding: 0.35rem;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  transition: border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.mobileToggle:hover {
+  border-color: var(--crimson-primary);
+  color: var(--red-accent);
+}
+
+.mobileMenu {
+  display: none;
+}
+
+@media (max-width: 820px) {
+  .navLinks,
+  .ctaButton {
+    display: none;
+  }
+
+  .mobileToggle {
+    display: flex;
+  }
+
+  .mobileMenu {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: var(--bg-deep);
+    border-bottom: 2px solid var(--crimson-primary);
+    padding: var(--space-xl) var(--container-padding);
+    gap: var(--space-md);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.85);
+  }
+
+  .mobileNavLink {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-royal);
+    font-size: 1.05rem;
+    letter-spacing: 0.16em;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--border-color);
+    transition: color var(--transition-fast);
+  }
+
+  .mobileNavLink:hover {
+    color: var(--text-primary);
+  }
+
+  .mobileCta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    margin-top: var(--space-sm);
+    padding: 0.65rem 1.1rem;
+    border: 1px solid var(--border-color);
+    background-color: rgba(2, 1, 1, 0.42);
+    box-shadow: none;
+    color: var(--text-primary);
+    font-family: var(--font-royal);
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+}

@@ -1,0 +1,33 @@
+.metal {
+  width: fit-content;
+  max-width: 100%;
+  color: var(--red-accent);
+  filter: drop-shadow(0 .055em .055em rgb(0 0 0 / .9)) drop-shadow(0 .02em .2em rgb(200 16 46 / .48));
+}
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .metal {
+    background-image: var(--studio-headline);
+    background-size: 125% 100%;
+    background-position: 50% 50%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+.action {
+  background: var(--studio-button);
+  color: white;
+  box-shadow: inset 0 0 0 1px var(--red-accent);
+  transition: box-shadow 180ms ease;
+}
+.action:is(:hover, :focus-visible) {
+  background: var(--red-accent);
+  box-shadow: 0 4px 18px rgb(200 16 46 / .4);
+}
+@media (forced-colors: active) {
+  .metal { background: none; filter: none; -webkit-text-fill-color: CanvasText; }
+  .action { border: 1px solid ButtonText; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .action { transition: none; }
+}

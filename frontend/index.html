@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Akshat Shukla — Full Stack / MERN Developer Portfolio" />
+    <title>Akshat Shukla | Full Stack Developer</title>
+    <style>
+      html, body { margin: 0; background: #09090b; }
+      .opening-still { display: block; width: 100%; height: 100svh; object-fit: cover; }
+    </style>
+    <!-- Preconnect Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@400;600;700&family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=Oswald:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      if (location.pathname === '/' && (!location.hash || location.hash === '#hero-unveil')
+          && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const still = new Image();
+        still.className = 'opening-still';
+        still.alt = '';
+        still.fetchPriority = 'high';
+        still.src = matchMedia('(max-aspect-ratio: 4/5)').matches
+          ? '/assets/fastback-phone-covered.webp'
+          : '/assets/fastback-covered.webp';
+        document.getElementById('root').append(still);
+      }
+    </script>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

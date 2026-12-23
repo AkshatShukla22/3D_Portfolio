@@ -1,0 +1,207 @@
+.panel {
+  composes: scene from './Chapter.module.css';
+  max-width: 1150px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 5vw, 6rem);
+  align-items: start;
+  padding-top: 1rem;
+}
+
+.leftTabs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.title {
+  composes: headline from './Chapter.module.css';
+}
+
+.tabList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 0;
+  margin-top: .75rem;
+}
+
+.tabBtn {
+  position: relative;
+  display: flex;
+  padding: .9rem 1.15rem .4rem .12rem;
+  border-top: 1px solid var(--chapter-line);
+  text-align: left;
+  color: var(--chapter-soft);
+}
+.tabBtn::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 2px;
+  width: 7px;
+  height: 7px;
+  border: 1px solid #a89ca2;
+  border-radius: 50%;
+  background: #292529;
+}
+.tabBtnActive::before { background: var(--studio-scarlet); border-color: var(--studio-highlight); }
+.tabBtn:focus-visible { outline-offset: -2px; }
+
+.tabBtn:hover {
+  color: var(--text-primary);
+  border-color: rgba(200, 16, 46, 0.45);
+}
+
+.tabBtnActive {
+  border-color: var(--chapter-accent);
+  color: var(--chapter-ink);
+}
+
+.tabNum {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--red-accent);
+}
+
+.tabMeta {
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+}
+
+.tabMeta strong {
+  font: 500 1.35rem/1 var(--font-condensed);
+}
+
+.tabMeta span {
+  max-width: 14ch;
+  font: .75rem/1.3 var(--font-body);
+  color: var(--chapter-soft);
+}
+
+.dossier {
+  display: flex;
+  flex-direction: column;
+  gap: .65rem;
+  border-top: 1px solid var(--chapter-line);
+  border-image: linear-gradient(90deg, var(--studio-scarlet), var(--studio-trim) 38%, transparent) 1;
+  padding-top: .75rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-active="true"] .dossier { animation: dossierEnter 380ms cubic-bezier(.18,.72,.26,1) both; }
+}
+
+.dossierTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.statusBadge {
+  color: var(--chapter-accent);
+  display: inline-flex;
+  gap: .5rem;
+  align-items: center;
+  font: .72rem var(--font-mono);
+}
+
+.period {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  color: #bdc0c6;
+}
+
+.degree {
+  font: italic 500 clamp(2rem, 3vw, 3.4rem)/1 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: -.04em;
+  text-transform: none;
+}
+
+.institutionRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-primary);
+}
+
+.instLogo {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.fieldSep {
+  color: #bdc0c6;
+}
+
+.summary {
+  font: .95rem/1.5 var(--font-body);
+  color: var(--chapter-soft);
+}
+
+.highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem .8rem;
+  margin-top: 0.25rem;
+}
+
+.highlights li {
+  border-left: 1px solid var(--crimson-primary);
+  padding-left: .5rem;
+  font: .76rem var(--font-body);
+  color: var(--chapter-soft);
+}
+
+@keyframes dossierEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(12px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (max-width: 900px), (max-aspect-ratio: 4/5) {
+  .panel {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+    padding: 1rem 1.05rem;
+  }
+
+  .tabList {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: .3rem .1rem;
+    scrollbar-width: none;
+  }
+
+  .tabList::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tabBtn {
+    flex-shrink: 0;
+  }
+
+  .dossier {
+    padding-left: 0;
+    border-left: 0;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border-color);
+  }
+}

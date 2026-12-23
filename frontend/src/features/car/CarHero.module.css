@@ -1,0 +1,37 @@
+.track { position: relative; height: 265svh; background: #191a1d; }
+.screen { position: sticky; top: 0; height: 100svh; overflow: hidden; isolation: isolate; background: #222328; color: #faf7ef; }
+.stage { z-index: 0; }
+.stage,.stage::after,.film,.poster,.webgl { position:absolute; inset:0; width:100%; height:100%; }
+.stage::after { content:''; pointer-events:none; z-index:2; background:linear-gradient(0deg,#0b0c10c9,transparent 21%,transparent 80%,#14151a3b); }
+.poster { object-fit:cover; }
+.revealed { display:none; }
+.track[data-phase="revealed"] .revealed { display:block; }
+@media (prefers-reduced-motion:reduce) { .covered { display:none; } .revealed { display:block; } .webgl { display:none; } }
+.film { opacity:0; object-fit:cover; pointer-events:none; }
+.film[data-ready="true"] { opacity:1; }
+.webgl { opacity:0; pointer-events:none; transition:opacity .45s ease; z-index:1; }
+.webgl[data-ready="true"] { opacity:1; }
+.intro { position:absolute; left:6vw; top:9%; pointer-events:none; z-index:3; text-shadow:0 2px 20px #0009; }
+.intro p,.caption { font-family:var(--font-mono); font-size:clamp(.7rem,1vw,.88rem); }
+.intro p { margin:0 0 .65rem; color:#eee4da; }
+.intro h1 { font-family:var(--font-condensed); font-size:clamp(2.6rem,5.6vw,6rem); line-height:.9; letter-spacing:-.035em; }
+.intro i,.caption i { color:#ec4858; font-style:normal; }
+.caption { position:absolute; bottom:max(4%, calc(var(--navbar-height) + .6rem)); left:6vw; right:6vw; z-index:3; display:flex; align-items:center; justify-content:space-between; gap:1rem; color:#eee6e1; }
+.caption i { margin:0 .5em; }
+.caption a { text-underline-offset:.3em; text-decoration:underline; }
+.rail { position:absolute; bottom:0; left:0; width:100%; height:2px; background:#fff2; z-index:3; }
+.rail div { background:#df3744; height:100%; transform:scaleX(0); transform-origin:left; }
+.track[data-phase="revealed"] .cue { visibility:hidden; }
+@media(max-width:700px) {
+  .track { height:225svh; }
+  .stage::after { background:linear-gradient(180deg,#0b0c10db 0%,#0b0c1099 14%,transparent 28%,transparent 78%,#0b0c10c9 100%); }
+  .intro { top:9%; }
+  .caption { flex-wrap:wrap; gap:.5rem; bottom:max(5%, calc(var(--navbar-height) + .6rem)); }
+  .caption span:first-child { flex-basis:100%; }
+  .poster { object-fit:cover; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .track,.screen { height:min(88svh,850px); }
+  .screen { position:relative; }
+  .cue,.rail { display:none; }
+}

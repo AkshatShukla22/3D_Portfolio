@@ -1,0 +1,53 @@
+:root {
+  /* Color System — Exact Portfolio Reference Palette */
+  --bg-primary: #070707;
+  --bg-deep: #020101;
+  --crimson-primary: #750D11;
+  --red-accent: #C8102E;
+  --red-bright: #F21B37;
+  --red-deep: #67080E;
+  --red-shadow: #190204;
+  --studio-scarlet: var(--red-accent);
+  --studio-highlight: var(--red-bright);
+  --studio-trim: var(--crimson-primary);
+  --studio-headline: linear-gradient(108deg, #690713 0%, #ab0b24 24%, #e21a38 44%, #ff3048 50%, #da1433 56%, #a00a21 78%, #600610 100%);
+  --studio-emphasis: linear-gradient(105deg, #670710 0%, #ba0b2a 28%, #f32743 49%, #ff4055 53%, #c9102e 70%, #690713 100%);
+  --studio-button: linear-gradient(135deg, var(--crimson-primary), rgba(37, 16, 18, .9));
+  --muted-burgundy: #50181A;
+  --text-primary: #F2F0EF;
+  --text-secondary: #b3b5bb;
+  --border-color: #34363c;
+  --border-subtle: rgba(117, 13, 17, 0.35);
+  --gradient-display-red: linear-gradient(180deg, var(--red-bright) 0%, var(--red-accent) 38%, var(--red-deep) 64%, var(--red-shadow) 100%);
+  --gradient-display-light: linear-gradient(180deg, #FFFFFF 0%, #E8E4E2 32%, #817B7D 58%, #1A191A 100%);
+
+  /* Typography */
+  --font-condensed: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-script: 'Caveat', cursive;
+  --font-royal: 'Inter', Arial, sans-serif;
+  --font-royal-decor: 'Cinzel Decorative', 'Cinzel', serif;
+  --font-royal-serif: 'Cormorant Garamond', 'Cinzel', serif;
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', Consolas, monospace;
+
+  /* Spacing Tokens */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  /* Transitions */
+  --transition-fast: 180ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 280ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: 450ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Layout Containers */
+  --container-max-width: 1200px;
+  --container-hero-max: 1540px;
+  --container-padding: clamp(1.25rem, 4vw, 3rem);
+  --navbar-height: 0px;
+}

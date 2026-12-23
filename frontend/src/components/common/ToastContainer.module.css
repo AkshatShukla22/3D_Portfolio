@@ -1,0 +1,238 @@
+/* ========================================================
+   GLOBAL BOTTOM-RIGHT TOASTER NOTIFICATION STYLES
+   Strictly aligned with portfolio palette & editorial cues
+   ======================================================== */
+
+.toastViewport {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.65rem;
+  pointer-events: none;
+  max-width: 380px;
+  width: calc(100vw - 2.5rem);
+}
+
+.toastItem {
+  --toast-accent: var(--red-accent, #C8102E);
+  --toast-rule: var(--crimson-primary, #750D11);
+  --toast-marker: var(--red-accent, #C8102E);
+
+  pointer-events: auto;
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0.9rem 1rem 1rem;
+  background:
+    linear-gradient(145deg, rgba(117, 13, 17, 0.16) 0%, rgba(7, 7, 7, 0.98) 46%, var(--bg-deep, #020101) 100%);
+  border: 1px solid var(--border-color, #251012);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.92);
+  overflow: hidden;
+  animation: toastSlideIn 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Signature folded crimson corner matching Contact form */
+.toastItem::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 0.9rem;
+  height: 0.9rem;
+  background: linear-gradient(45deg, var(--muted-burgundy, #50181A), var(--red-shadow, #190204) 49%, var(--bg-primary, #070707) 50%);
+  border-left: 1px solid var(--border-color, #251012);
+  border-bottom: 1px solid var(--border-color, #251012);
+  pointer-events: none;
+}
+
+.toastExiting {
+  animation: toastSlideOut 220ms cubic-bezier(0.4, 0, 1, 1) forwards;
+  pointer-events: none;
+}
+
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translate3d(16px, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes toastSlideOut {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(20px, 0, 0);
+  }
+}
+
+/* Variants stay strictly within black / crimson / off-white palette */
+.toastSuccess {
+  --toast-accent: var(--red-accent, #C8102E);
+  --toast-rule: var(--crimson-primary, #750D11);
+  --toast-marker: var(--text-primary, #F2F0EF);
+}
+
+.toastError {
+  --toast-accent: var(--red-bright, #F21B37);
+  --toast-rule: var(--red-accent, #C8102E);
+  --toast-marker: var(--red-accent, #C8102E);
+}
+
+.toastWarning {
+  --toast-accent: var(--red-accent, #C8102E);
+  --toast-rule: var(--red-accent, #C8102E);
+  --toast-marker: var(--text-primary, #F2F0EF);
+}
+
+.toastInfo {
+  --toast-accent: var(--muted-burgundy, #50181A);
+  --toast-rule: var(--muted-burgundy, #50181A);
+  --toast-marker: var(--red-accent, #C8102E);
+}
+
+.toastContent {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+}
+
+.toastHeader {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding-left: 0.65rem;
+}
+
+/* Signature 2px crimson vertical bar like SEND A MESSAGE. */
+.toastHeader::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.1em;
+  bottom: 0.1em;
+  width: 2px;
+  background-color: var(--toast-rule);
+}
+
+.toastMarker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--toast-marker);
+  font-size: 0.72rem;
+  line-height: 1;
+}
+
+.toastTitle {
+  margin: 0;
+  font-family: var(--font-condensed, 'Bebas Neue', sans-serif);
+  font-size: 1.05rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: var(--text-primary, #F2F0EF);
+}
+
+.toastTitleDot {
+  color: var(--red-accent, #C8102E);
+}
+
+.toastMessage {
+  margin: 0;
+  padding-left: 0.65rem;
+  font-family: var(--font-body, system-ui, sans-serif);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--text-secondary, #9C8D88);
+  word-break: break-word;
+}
+
+.toastCloseBtn {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  margin: 0.25rem 0.15rem 0 0;
+  background: transparent;
+  border: none;
+  color: var(--text-secondary, #9C8D88);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  opacity: 0.75;
+  transition: opacity var(--transition-fast, 180ms ease), color var(--transition-fast, 180ms ease);
+}
+
+.toastCloseBtn:hover,
+.toastCloseBtn:focus-visible {
+  opacity: 1;
+  color: var(--red-accent, #C8102E);
+}
+
+/* Thin bottom crimson countdown hairline */
+.toastProgress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--crimson-primary, #750D11), var(--toast-accent));
+  transform-origin: left center;
+  animation: toastProgressShrink 4000ms linear forwards;
+}
+
+.toastItem[data-duration='5000'] .toastProgress {
+  animation-duration: 5000ms;
+}
+
+.toastItem:hover .toastProgress,
+.toastItem:focus-within .toastProgress {
+  animation-play-state: paused;
+}
+
+@keyframes toastProgressShrink {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+/* Fluid responsive on small viewports */
+@media (max-width: 480px) {
+  .toastViewport {
+    bottom: 1rem;
+    right: 1rem;
+    left: 1rem;
+    width: auto;
+    max-width: none;
+  }
+
+  .toastItem {
+    padding: 0.8rem 0.85rem 0.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toastItem,
+  .toastExiting,
+  .toastProgress {
+    animation: none;
+  }
+}

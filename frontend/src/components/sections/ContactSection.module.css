@@ -1,0 +1,248 @@
+.panel {
+  composes: scene from './Chapter.module.css';
+  display: grid;
+  max-width: min(43vw, 640px);
+  gap: 1rem;
+  padding: 1.25rem;
+}
+
+.introCol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.title {
+  composes: headline from './Chapter.module.css';
+  font-size: clamp(4.3rem, 8vw, 9rem);
+}
+
+.title strong {
+  font-weight: inherit;
+}
+
+.title i {
+  color: var(--red-accent);
+  font-style: normal;
+}
+
+.description {
+  font: 1.05rem/1.5 var(--font-body);
+  color: var(--chapter-soft);
+  max-width: 38ch;
+}
+
+.directList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-style: normal;
+  margin-top: 0.15rem;
+}
+
+.directCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem;
+  border-bottom: 1px solid var(--chapter-line);
+  padding: .85rem 0;
+}
+.directCard > svg { flex: none; color: var(--studio-highlight); transition: transform 220ms ease; }
+.directCard:is(:hover, :focus-visible) {
+  border-color: var(--chapter-accent);
+}
+.directCard:is(:hover, :focus-visible) > svg { transform: translate(2px,-2px); }
+
+.directLabel {
+  display: block;
+  font-family: var(--font-mono);
+  margin-bottom: .25rem;
+  font-size: .68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #bdc0c6;
+}
+
+.directValue {
+  font: 500 clamp(1.55rem, 2.45vw, 2.75rem)/1.08 'Cormorant Garamond', Georgia, serif;
+  overflow-wrap: anywhere;
+  color: var(--chapter-ink);
+}
+
+.socialStrip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: auto;
+}
+
+.socialBtn {
+  composes: iconControl from './Chapter.module.css';
+}
+
+.form {
+  transform-origin: top left;
+  display: grid;
+  gap: .8rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .form { animation: openForm 320ms cubic-bezier(.18,.72,.26,1); }
+  @keyframes openForm {
+    from { opacity: .2; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+.formHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.formHeader h3 {
+  font-family: var(--font-condensed);
+  font-size: 1.4rem;
+  letter-spacing: 0.05em;
+  color: var(--text-primary);
+}
+
+.formHeader h3 span {
+  color: var(--red-accent);
+}
+
+.formDisabledNote {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: #bdc0c6;
+}
+
+.fields {
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.fields:disabled {
+  opacity: 0.55;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+.honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.splitRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.field label {
+  font: .78rem var(--font-body);
+  color: var(--chapter-soft);
+}
+
+.msgHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.charCount {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  color: #bdc0c6;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  background: #181719;
+  border: 0;
+  border-bottom: 1px solid var(--chapter-line);
+  padding: 0.5rem 0.68rem;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  resize: vertical;
+  transition: border-color var(--transition-fast);
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--chapter-accent);
+}
+.field:focus-within label { color: var(--studio-highlight); }
+
+.fieldError {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--red-bright);
+}
+
+.submitBtn {
+  composes: action from '../../styles/Studio.module.css';
+  justify-self: start;
+  align-self: start;
+  display: inline-flex;
+  gap: 1rem;
+  align-items: center;
+  padding: .8rem 1rem;
+  font: 700 .9rem var(--font-body);
+}
+
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 900px), (max-aspect-ratio: 4/5) {
+  .panel {
+    max-width: 100%;
+    grid-template-columns: 1fr;
+    gap: 0.95rem;
+    padding: 1rem 1.05rem;
+  }
+
+  .form {
+    padding-left: 0;
+    border-left: 0;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--border-color);
+  }
+
+  .splitRow {
+    grid-template-columns: 1fr;
+  }
+}
+
+.title em { font: italic 500 1.08em/.92 'Cormorant Garamond', Georgia, serif; text-transform: none; }
+.panel[data-composing="true"] .title { font-size: clamp(2.8rem, 4.5vw, 4.8rem); }
+.composeBtn { composes: action from '../../styles/Studio.module.css'; justify-self: start; align-self: start; padding: .85rem 1.15rem; display: inline-flex; gap: 1rem; align-items: center; font: 700 .9rem var(--font-body); }
+.backBtn { color: var(--chapter-soft); min-height: 36px; font: .85rem var(--font-body); }

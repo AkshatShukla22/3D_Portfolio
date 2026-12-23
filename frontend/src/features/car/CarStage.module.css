@@ -1,0 +1,402 @@
+.runway {
+  position: relative;
+  width: 100%;
+  background: #070707;
+}
+
+.viewport {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background: #070707;
+  color: var(--text-primary);
+}
+
+.stageMedia,
+.covered,
+.revealed,
+.film,
+.poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.stageMedia {
+  z-index: 0;
+}
+
+.poster {
+  object-fit: cover;
+}
+
+.revealed {
+  display: none;
+}
+
+.runway[data-phase="revealed"] .revealed {
+  display: block;
+}
+
+.film {
+  opacity: 0;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.film[data-ready="true"] {
+  opacity: 1;
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  transition: opacity 240ms ease;
+}
+.scrim[data-placement="hero"] { opacity: 0; }
+.scrim > span {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 260ms ease;
+}
+.scrim > [data-side="left"] {
+  background: linear-gradient(90deg, #0a090b, rgb(10 9 11 / .95) 22%, rgb(10 9 11 / .82) 38%, transparent 64%);
+}
+.scrim > [data-side="right"] {
+  background: linear-gradient(270deg, #0a090b, rgb(10 9 11 / .95) 24%, rgb(10 9 11 / .84) 41%, transparent 68%);
+}
+.scrim > [data-side="top"] {
+  background: linear-gradient(180deg, #0a090b 7%, rgb(10 9 11 / .94) 25%, transparent 61%);
+}
+.scrim[data-placement="left"] > [data-side="left"],
+.scrim[data-placement="right"] > [data-side="right"],
+.scrim[data-placement="top"] > [data-side="top"] { opacity: 1; }
+
+/* Telemetry Waypoint Rail */
+.telemetryRail {
+  position: absolute;
+  right: clamp(0.75rem, 2vw, 1.6rem);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  transition: opacity 320ms ease, transform 360ms cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0s;
+}
+
+.runway[data-active-chapter="hero"] .telemetryRail {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-50%) translateX(1.2rem);
+  transition: opacity 240ms ease, transform 280ms cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 280ms;
+}
+
+.railArrow {
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(7, 7, 7, 0.65);
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.railArrow:hover:not(:disabled) {
+  color: var(--text-primary);
+  border-color: var(--red-accent);
+}
+
+.railArrow:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+.railDots {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0;
+}
+
+.railDot {
+  position: relative;
+  width: 22px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.railPip {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(242, 240, 239, 0.28);
+  transition: transform 220ms ease, background-color 220ms ease, box-shadow 220ms ease;
+}
+
+.railDot:hover .railPip {
+  background: var(--text-primary);
+  transform: scale(1.3);
+}
+
+.railDotActive .railPip {
+  width: 7px;
+  height: 18px;
+  border-radius: 99px;
+  background: var(--red-accent);
+  box-shadow: 0 0 12px rgba(200, 16, 46, 0.72);
+}
+
+.railDotTip {
+  position: absolute;
+  right: 28px;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.5rem;
+  background: rgba(7, 7, 7, 0.9);
+  border: 1px solid rgba(117, 13, 17, 0.5);
+  color: var(--text-primary);
+  opacity: 0;
+  transform: translateX(6px);
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.railDot:hover .railDotTip {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.telemetryBadge {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-top: 0.35rem;
+  opacity: 0.75;
+}
+
+/* Native HTML Progress trace (zero JS inline style mutation) */
+.progressBarWrap {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 15;
+  background: rgba(255, 255, 255, 0.1);
+  transition: opacity 320ms ease, visibility 0s linear 0s;
+}
+
+.runway[data-active-chapter="hero"] .progressBarWrap {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 240ms ease, visibility 0s linear 240ms;
+}
+
+.progressBar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  background: transparent;
+}
+
+.progressBar::-webkit-progress-bar {
+  background: transparent;
+}
+
+.progressBar::-webkit-progress-value {
+  background: linear-gradient(90deg, var(--crimson-primary), var(--red-accent));
+}
+
+.progressBar::-moz-progress-bar {
+  background: linear-gradient(90deg, var(--crimson-primary), var(--red-accent));
+}
+
+.story {
+  --chapter-step: clamp(168px, 25svh, 228px);
+  position: relative;
+  margin-top: -100svh;
+  pointer-events: none;
+}
+.openingBand { height: calc(190svh + var(--chapter-step) / 2); }
+.chapterBand { height: var(--chapter-step); }
+/* Keep the final shot pinned through its landing before the footer enters. */
+.chapterBand:last-child { height: calc(100svh + clamp(84px, 12.5svh, 114px)); }
+.deck {
+  position: absolute;
+  inset: clamp(4.4rem, 12svh, 8rem) clamp(3.6rem, 5.5vw, 5.5rem) clamp(1.4rem, 5svh, 3rem) clamp(1.25rem, 5vw, 4.8rem);
+  z-index: 4;
+  pointer-events: none;
+}
+.panel {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 190ms ease-in, visibility 0s 190ms;
+}
+.panel[data-active="true"] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 520ms 60ms cubic-bezier(.22,.62,.25,1), visibility 0s;
+}
+.panel > section {
+  max-height: 100%;
+  overflow-y: auto;
+  transform: translateY(4px);
+  transition: transform 580ms cubic-bezier(.2,.7,.25,1);
+}
+.panel[data-active="true"] > section { pointer-events: auto; transform: none; }
+.panel[data-placement="right"] > section { margin-left: auto; }
+.panel[data-placement="top"] > section { margin-inline: auto; }
+.panel[data-panel="projects"] > section { overflow: visible; }
+@media (min-width: 901px) and (min-aspect-ratio: 4/5) {
+  .panel:is([data-panel="about"], [data-panel="experience"], [data-panel="contact"], [data-panel="skills"], [data-panel="certifications"]) {
+    display: flex;
+    align-items: safe center;
+  }
+}
+.heldFilm {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+.heldFilm[data-ready="true"] { opacity: 1; }
+
+/* Reduced Motion Static Flow */
+.reducedWrapper {
+  width: 100%;
+  background: var(--bg-primary);
+}
+
+.reducedHero {
+  position: relative;
+  height: min(82svh, 760px);
+  overflow: hidden;
+}
+
+.reducedPicture {
+  position: absolute;
+  inset: 0;
+}
+
+.reducedHeroOverlay {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+}
+
+.staticChapter {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: min(850px, 100svh);
+  padding: clamp(4rem, 8vh, 7rem) var(--container-padding);
+  background: #0b0a0c;
+}
+.staticChapter[data-side="right"] { justify-content: flex-end; }
+.staticChapter[data-side="top"] { align-items: flex-start; justify-content: center; }
+.chapterImage, .filmStill {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.chapterImage { z-index: -2; }
+.staticChapter::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #0b0a0c 5%, rgb(11 10 12 / .9) 36%, transparent 66%);
+}
+.staticChapter[data-side="right"]::before { transform: scaleX(-1); }
+.staticChapter[data-side="top"]::before {
+  background: linear-gradient(#0b0a0c 5%, rgb(11 10 12 / .92) 30%, transparent 73%);
+}
+@media (max-width: 900px), (max-aspect-ratio: 4/5) {
+  .staticChapter { display: block; min-height: auto; padding: 1rem 1.25rem 2.5rem; }
+  .staticChapter::before { display: none; }
+  .staticChapter .chapterImage { position: static; width: 100%; height: auto; margin-bottom: 1.25rem; }
+  .staticChapter > section { max-width: 100%; padding-inline: 0; }
+  .filmStill { object-fit: contain; background: #09090b; object-position: center 32%; }
+}
+
+/* Mobile & Portrait Stage Layout */
+@media (max-width: 900px), (max-aspect-ratio: 4/5) {
+  .scrim > span { display: none; }
+  .scrim {
+    background:
+      linear-gradient(180deg, rgba(7, 7, 7, 0.58) 0%, transparent 18%, rgba(7, 7, 7, 0.18) 38%, rgba(7, 7, 7, 0.92) 52%, #070707 100%);
+  }
+
+  .telemetryRail {
+    right: 0.45rem;
+    top: 26%;
+  }
+
+  .telemetryBadge,
+  .railDotTip {
+    display: none;
+  }
+
+  .openingBand { height: calc(165svh + var(--chapter-step) / 2); }
+  .deck { inset: 37svh 0 0; }
+  .panel[data-panel="projects"] {
+    top: calc(clamp(3.75rem, 100svh - 40.5rem, 35svh) - 37svh);
+  }
+  .runway[data-active-chapter="projects"] .telemetryRail {
+    inset: .8rem auto auto 1rem;
+    flex-direction: row;
+    transform: none;
+  }
+  .runway[data-active-chapter="projects"] .railDots { flex-direction: row; padding: 0; }
+  @media (max-width: 370px) {
+    .runway[data-active-chapter="projects"] .railDot { width: 14px; }
+  }
+  .panel > section {
+    background: linear-gradient(138deg, #262124, #171619 36%, #111114 84%);
+    border-top: 1px solid var(--studio-trim);
+    border-image: linear-gradient(90deg, var(--studio-scarlet), var(--studio-trim) 28%, #37353b 78%, #682639) 1;
+    padding: 1.25rem max(1.2rem, env(safe-area-inset-left)) max(1.5rem, env(safe-area-inset-bottom));
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+@media (max-width: 900px), (max-aspect-ratio: 4/5) {
+  .stageMedia { translate: 0 var(--camera-rise, 0); }
+  .telemetryRail { top: 23%; gap: 0; }
+  .railDots { gap: 0; }
+}

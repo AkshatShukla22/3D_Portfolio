@@ -1,0 +1,81 @@
+.scene {
+  --chapter-ink: #f7f3f5;
+  --chapter-soft: #cbc5ca;
+  --chapter-line: rgb(200 16 46 / .35);
+  --chapter-accent: var(--studio-highlight);
+  color: var(--chapter-ink);
+  min-width: 0;
+  width: 100%;
+}
+.headline {
+  composes: metal from '../../styles/Studio.module.css';
+  font: 700 clamp(3.2rem, 5.5vw, 6.4rem)/.92 var(--font-condensed);
+  text-transform: uppercase;
+  letter-spacing: -.045em;
+  overflow-wrap: anywhere;
+}
+
+.headline :is(em, strong) {
+  width: fit-content;
+  max-width: 100%;
+  padding: .06em .12em .12em .035em;
+  margin-block: -.06em -.12em;
+  color: var(--studio-scarlet);
+}
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .headline :is(em, strong) {
+    background-image: var(--studio-emphasis);
+    background-size: 125% 100%;
+    background-position: 50% 50%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  [data-panel][data-active="true"] .headline {
+    animation: catchLight 1100ms cubic-bezier(.18,.66,.28,1) both;
+  }
+  @keyframes catchLight {
+    from { background-position: 100% 50%; }
+    to { background-position: 50% 50%; }
+  }
+}
+@media (forced-colors: active) {
+  .headline :is(em, strong) {
+    background: none;
+    -webkit-text-fill-color: CanvasText;
+  }
+}
+.scene :is(button, a, input, textarea, select):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.iconControl {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid var(--chapter-line);
+  border-radius: 50%;
+  background: rgb(20 18 21 / .72);
+  color: var(--chapter-ink);
+  transition: color 180ms ease, border-color 180ms ease;
+}
+.iconControl:is(:hover, :focus-visible) {
+  border-color: var(--studio-scarlet);
+  color: var(--studio-highlight);
+}
+@media (pointer: coarse) {
+  .iconControl { width: 44px; height: 44px; }
+}
+@media (max-width: 900px), (max-aspect-ratio: 4/5) {
+  .headline { font-size: clamp(2.8rem, 10vw, 4rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene *, .scene *::before, .scene *::after {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+  }
+}
