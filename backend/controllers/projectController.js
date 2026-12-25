@@ -191,6 +191,48 @@ const uploadProjectImages = async (files, startingOrder) => {
   }));
 };
 
+// @desc Upload a single project image before saving the project metadata
+// @route POST /api/projects/images
+// @access Private/Admin
+export const uploadProjectImageAsset = async (req, res, next) => {
+  try {
+    if (!req.file) {
+      return res.status(400).json({ success: false, message: 'Please select an image to upload.' });
+    }
+    const image = await uploadProjectImage(req.file);
+    res.status(201).json({ success: true, data: image });
+  } catch (error) {
+    next(error);
+  }
+};
+
+// Remove staged uploads when the final project save fails. Never remove an
+// image already referenced by a project.
+export const cleanupProjectImageAssets = async (req, res, next) => {
+  try {
+    const ids = req.body?.cloudinaryIds;
+    if (!Array.isArray(ids) || ids.length > 30 || ids.some((id) =>
+      typeof id !== 'string' || !/^portfolio\/projects\/[a-zA-Z0-9_-]+$/.test(id)
+    )) {
+      return res.status(400).json({ success: false, message: 'Invalid project image IDs.' });
+    }
+
+    let deleted = 0;
+    for (const id of new Set(ids)) {
+      const inUse = await Project.exists({
+        $or: [{ 'images.cloudinaryId': id }, { cloudinaryId: id }],
+      });
+      if (!inUse) {
+        await cloudinary.uploader.destroy(id);
+        deleted += 1;
+      }
+    }
+    res.json({ success: true, deleted });
+  } catch (error) {
+    next(error);
+  }
+};
+
 // @desc    Get all projects
 // @route   GET /api/projects
 // @access  Public

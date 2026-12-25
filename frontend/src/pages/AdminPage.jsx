@@ -4,6 +4,7 @@ import { useToast } from '../context/ToastContext';
 import { useProfile } from '../context/ProfileContext';
 import api from '../config/api';
 import { normalizeUrl } from '../utils/helpers';
+import { prepareProjectImage } from '../utils/prepareProjectImage';
 import styles from './AdminPage.module.css';
 import ContactSettings from '../features/contact/ContactSettings';
 import EducationManagement from '../features/education/EducationManagement';
@@ -91,6 +92,7 @@ const AdminPage = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingProject, setEditingProject] = useState(null);
   const [projectSaving, setProjectSaving] = useState(false);
+  const [projectUploadProgress, setProjectUploadProgress] = useState('');
   const [projectForm, setProjectForm] = useState({
     title: '',
     category: '',
@@ -1251,68 +1253,92 @@ const AdminPage = () => {
     }
 
     setProjectSaving(true);
+    setProjectUploadProgress('');
+    const stagedCloudinaryIds = [];
+    let projectSaved = false;
     try {
-      const formData = new FormData();
-      formData.append('title', projectForm.title.trim());
-      formData.append('category', projectForm.category.trim());
+      const payload = {
+        title: projectForm.title.trim(),
+        category: projectForm.category.trim(),
+      };
 
       const generatedSlug = (projectForm.slug || projectForm.title)
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, '-')
         .replace(/(^-|-$)+/g, '');
-      formData.append('slug', generatedSlug);
+      payload.slug = generatedSlug;
 
       const resolvedShort = projectForm.shortDescription.trim();
       const resolvedLong = projectForm.longDescription.trim() || resolvedShort;
 
-      formData.append('shortDescription', resolvedShort);
-      formData.append('longDescription', resolvedLong);
-      formData.append('description', resolvedShort || resolvedLong);
-      formData.append('liveUrl', (projectForm.liveUrl || '').trim());
-      formData.append('appUrl', (projectForm.appUrl || '').trim());
-      formData.append('githubUrl', (projectForm.githubUrl || '').trim());
-      formData.append('order', projectForm.order || 0);
+      payload.shortDescription = resolvedShort;
+      payload.longDescription = resolvedLong;
+      payload.description = resolvedShort || resolvedLong;
+      payload.liveUrl = (projectForm.liveUrl || '').trim();
+      payload.appUrl = (projectForm.appUrl || '').trim();
+      payload.githubUrl = (projectForm.githubUrl || '').trim();
+      payload.order = projectForm.order || 0;
 
       // Technologies
       const techArr = (projectForm.technologies || '')
         .split(',')
         .map((t) => t.trim())
         .filter(Boolean);
-      formData.append('technologies', JSON.stringify(techArr));
+      payload.technologies = techArr;
 
       // Key Points
-      formData.append('points', JSON.stringify(projectForm.points || []));
+      payload.points = projectForm.points || [];
 
-      // Existing retained images in current reordered sequence
-      const retainedImages = projectImages
-        .filter((img) => !img.isLocal)
-        .map((img, idx) => ({
-          url: img.url,
-          cloudinaryId: img.cloudinaryId || '',
-          caption: img.caption || '',
-          order: idx + 1,
-        }));
-      formData.append('existingImages', JSON.stringify(retainedImages));
+      // Upload only one image per request. The deployment rejects oversized
+      // multipart requests before the API can run its own image optimizer.
+      const images = [];
+      const imageCount = projectImages.filter((img) => img.isLocal).length;
+      let uploadedCount = 0;
+      for (const img of projectImages) {
+        if (!img.isLocal) {
+          images.push({
+            url: img.url,
+            cloudinaryId: img.cloudinaryId || '',
+            caption: img.caption || '',
+            order: images.length + 1,
+          });
+          continue;
+        }
 
-      // New local files to upload. Keep an explicit count so the backend can
-      // reject a request if a browser/proxy drops multipart file fields.
-      const newImageFiles = projectImages
-        .filter((img) => img.isLocal && img.file)
-        .map((img) => img.file);
-      formData.append('newImageCount', String(newImageFiles.length));
-      newImageFiles.forEach((file) => formData.append('images', file));
+        uploadedCount += 1;
+        setProjectUploadProgress(`Uploading image ${uploadedCount} of ${imageCount}...`);
+        const preparedFile = await prepareProjectImage(img.file);
+        const imageData = new FormData();
+        imageData.append('image', preparedFile);
+        const uploadResponse = await api.post('/projects/images', imageData, { timeout: 180000 });
+        if (!uploadResponse.data.success || !uploadResponse.data.data?.cloudinaryId) {
+          throw new Error(`Could not upload "${img.file.name}".`);
+        }
+        const uploadedImage = uploadResponse.data.data;
+        stagedCloudinaryIds.push(uploadedImage.cloudinaryId);
+        images.push({
+          url: uploadedImage.url,
+          cloudinaryId: uploadedImage.cloudinaryId,
+          caption: img.caption || uploadedImage.caption || '',
+          order: images.length + 1,
+        });
+      }
+      payload.existingImages = images;
 
       let res;
-      // A gallery can contain up to 30 high-resolution images. Allow enough
-      // time for server-side Sharp processing and Cloudinary uploads.
-      const uploadRequestConfig = { timeout: 180000 };
+      setProjectUploadProgress('Saving project...');
       if (editingProject) {
-        res = await api.put(`/projects/${editingProject._id}`, formData, uploadRequestConfig);
+        res = await api.put(`/projects/${editingProject._id}`, payload, { timeout: 180000 });
       } else {
-        res = await api.post('/projects', formData, uploadRequestConfig);
+        res = await api.post('/projects', payload, { timeout: 180000 });
+      }
+
+      if (!res.data.success) {
+        throw new Error(res.data.message || 'Failed to save project.');
       }
 
       if (res.data.success) {
+        projectSaved = true;
         toast.success(
           editingProject
             ? `Project "${projectForm.title}" updated successfully!`
@@ -1326,13 +1352,21 @@ const AdminPage = () => {
         await reloadProjects();
       }
     } catch (err) {
+      if (!projectSaved && stagedCloudinaryIds.length > 0) {
+        try {
+          await api.delete('/projects/images', { data: { cloudinaryIds: stagedCloudinaryIds } });
+        } catch (cleanupError) {
+          console.warn('Could not clean up staged project images:', cleanupError);
+        }
+      }
       toast.error(
         err.code === 'ECONNABORTED'
           ? 'Image upload timed out. Please try fewer images or smaller files.'
-          : (err.response?.data?.message || 'Failed to save project.')
+          : (err.response?.data?.message || err.message || 'Failed to save project.')
       );
     } finally {
       setProjectSaving(false);
+      setProjectUploadProgress('');
     }
   };
 
@@ -2682,7 +2716,7 @@ const AdminPage = () => {
 
       {/* Add / Edit Project Modal */}
       {isModalOpen && (
-        <div className={styles.modalBackdrop} onClick={() => setIsModalOpen(false)}>
+        <div className={styles.modalBackdrop} onClick={() => { if (!projectSaving) setIsModalOpen(false); }}>
           <div
             className={styles.modalDialogWide}
             onClick={(e) => e.stopPropagation()}
@@ -2701,6 +2735,7 @@ const AdminPage = () => {
               <button
                 type="button"
                 className={styles.modalCloseBtn}
+                disabled={projectSaving}
                 onClick={() => setIsModalOpen(false)}
                 aria-label="Close dialog"
               >
@@ -3011,6 +3046,7 @@ const AdminPage = () => {
                 <button
                   type="button"
                   className={styles.cancelModalBtn}
+                  disabled={projectSaving}
                   onClick={() => setIsModalOpen(false)}
                 >
                   Cancel
@@ -3023,7 +3059,7 @@ const AdminPage = () => {
                   {projectSaving ? (
                     <>
                       <RefreshCw size={14} className={styles.spinningIcon} />
-                      <span>Saving Project &amp; Uploading Assets...</span>
+                      <span>{projectUploadProgress || 'Preparing project...'}</span>
                     </>
                   ) : editingProject ? (
                     <>
